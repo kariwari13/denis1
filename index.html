@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Русский язык - Базовая лексика</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const Mic = ({ size = 20, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+        );
+
+        const MicOff = ({ size = 20, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="2" y1="2" x2="22" y2="22"></line>
+                <path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"></path>
+                <path d="M5 10v2a7 7 0 0 0 12 5"></path>
+                <path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"></path>
+                <path d="M9 9v3a3 3 0 0 0 5.12 2.12"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+        );
+
+        const Volume2 = ({ size = 20, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+        );
+
+        const RotateCcw = ({ size = 16, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+            </svg>
+        );
+
+        const CheckCircle = ({ size = 20, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22,4 12,14.01 9,11.01"></polyline>
+            </svg>
+        );
+
+        const XCircle = ({ size = 20, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+            </svg>
+        );
+
+        const Backpack = ({ size = 28, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M20 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                <path d="M6 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <rect x="4" y="6" width="16" height="16" rx="2"></rect>
+                <path d="M10 10h4"></path>
+            </svg>
+        );
+
+        const Users = ({ size = 20, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+        );
+
+        const MessageCircle = ({ size = 20, className = "" }) => (
+            <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+        );
+
+        const RussianBasicApp = () => {
+            const [currentTask, setCurrentTask] = useState(null);
+            const [userAnswer, setUserAnswer] = useState('');
+            const [showResult, setShowResult] = useState(null);
+            const [score, setScore] = useState({ correct: 0, total: 0 });
+            const [isRecording, setIsRecording] = useState(false);
+            const [activeTab, setActiveTab] = useState('tasks');
+            const [selectedCategory, setSelectedCategory] = useState('all');
+
+            const vocabulary = {
+                travel: {
+                    'собира́ть чемода́н': {
+                        definition: 'to pack a suitcase',
+                        example: 'Я собира́ю чемода́н (I am packing a suitcase)',
+                        forms: 'Глагол: собира́ть (impf.) - собра́ть (pf.)',
+                        phrases: ['Я собира́ю чемода́н', 'Ты собра́л чемода́н?', 'Мне на́до собра́ть чемода́н']
+                    },
+                    'Где нахо́дится...?': {
+                        definition: 'Where is located...?',
+                        example: 'Где нахо́дится гости́ница? (Where is the hotel located?)',
+                        forms: 'Вопрос о местонахождении',
+                        phrases: ['Где нахо́дится ры́нок?', 'Где нахо́дится стадио́н?', 'Где э́то нахо́дится?']
+                    },
+                    'Э́то бли́зко': {
+                        definition: 'It is close',
+                        example: 'Ры́нок бли́зко (The market is close)',
+                        forms: 'бли́зко - наречие (близко от чего? от дома)',
+                        phrases: ['Э́то бли́зко', 'Э́то недалеко́', 'Очень бли́зко']
+                    },
+                    'е́сли мы пое́дем на се́вер': {
+                        definition: 'if we go to the north',
+                        example: 'Е́сли мы пое́дем в Му́рманск (If we go to Murmansk)',
+                        forms: 'е́сли + будущее время (condition)',
+                        phrases: ['е́сли мы пое́дем', 'е́сли мы пое́дем на се́вер', 'е́сли мы пое́дем в Му́рманск']
+                    },
+                    'гости́ница': {
+                        definition: 'hotel',
+                        example: 'Мы жи́ли в гости́нице (We stayed in a hotel)',
+                        forms: 'Синонимы: гости́ница = оте́ль',
+                        phrases: ['в гости́нице', 'у ма́мы Лари́сы', 'в оте́ле']
+                    }
+                },
+                places: {
+                    'ры́нок': {
+                        definition: 'market',
+                        example: 'Я на ры́нке (I am at the market)',
+                        forms: 'Предложный падеж: на ры́нке (at the market)',
+                        phrases: ['на ры́нке', 'идти́ на ры́нок', 'купи́ть на ры́нке']
+                    },
+                    'зда́ние': {
+                        definition: 'building',
+                        example: 'Э́то краси́вое зда́ние (This is a beautiful building)',
+                        forms: 'Множественное число: зда́ния',
+                        phrases: ['зда́ние', 'зда́ния', 'в зда́нии']
+                    },
+                    'стадио́н': {
+                        definition: 'stadium',
+                        example: 'Мы бы́ли на стадио́не (We were at the stadium)',
+                        forms: 'Предложный падеж: на стадио́не',
+                        phrases: ['на стадио́не', 'недалеко́ от стадио́на', 'большо́й стадио́н']
+                    },
+                    'пивно́й бар': {
+                        definition: 'beer bar',
+                        example: 'Мы бы́ли в пивно́м ба́ре (We were in a beer bar)',
+                        forms: 'пивно́й - прилагательное от пи́во',
+                        phrases: ['в пивно́м ба́ре', 'пивно́й рестора́н', 'пивна́я']
+                    },
+                    'недалеко́ от Люксембу́рга': {
+                        definition: 'not far from Luxembourg',
+                        example: 'Э́то недалеко́ от Люксембу́рга (It is not far from Luxembourg)',
+                        forms: 'недалеко́ от + родительный падеж',
+                        phrases: ['недалеко́ от го́рода', 'недалеко́ от це́нтра', 'близко́ от']
+                    }
+                },
+                shopping: {
+                    'о́вощи': {
+                        definition: 'vegetables',
+                        example: 'Я покупа́ю о́вощи на ры́нке (I buy vegetables at the market)',
+                        forms: 'Множественное число (всегда)',
+                        phrases: ['све́жие о́вощи', 'покупа́ть о́вощи', 'о́вощи и фру́кты']
+                    },
+                    'я про́бую': {
+                        definition: 'I try/taste',
+                        example: 'Я про́бую но́вое блю́до (I am trying a new dish)',
+                        forms: 'Глагол: про́бовать (impf.) - попро́бовать (pf.)',
+                        phrases: ['Я про́бую', 'Ты про́буешь?', 'Попро́буй э́то!']
+                    },
+                    'покупа́ть-купи́ть': {
+                        definition: 'to buy',
+                        example: 'Я купи́л о́вощи (I bought vegetables)',
+                        forms: 'Видовая пара: покупа́ть (impf.) - купи́ть (pf.)',
+                        phrases: ['Я покупа́ю', 'Я купи́л', 'Я куплю́']
+                    },
+                    'показы́вать': {
+                        definition: 'to show',
+                        example: 'Я показы́ваю фотогра́фии (I am showing photos)',
+                        forms: 'Глагол: показы́вать (impf.) - показа́ть (pf.)',
+                        phrases: ['Я показы́ваю', 'Покажи́ мне', 'Он показа́л']
+                    }
+                },
+                clothing: {
+                    'ну́жна тёплая оде́жда': {
+                        definition: 'warm clothes are needed',
+                        example: 'На се́вере ну́жна тёплая оде́жда (Warm clothes are needed in the north)',
+                        forms: 'ну́жен/нужна́/ну́жно/нужны́ (согласование)',
+                        phrases: ['ну́жна оде́жда', 'ну́жны ве́щи', 'ну́жна ку́ртка']
+                    },
+                    'зи́мняя ку́ртка': {
+                        definition: 'winter jacket',
+                        example: 'Мне ну́жна зи́мняя ку́ртка (I need a winter jacket)',
+                        forms: 'зи́мний, зи́мняя, зи́мнее, зи́мние',
+                        phrases: ['зи́мняя ку́ртка', 'зи́мние ве́щи', 'зи́мняя оде́жда']
+                    },
+                    'зи́мние ве́щи': {
+                        definition: 'winter things/clothes',
+                        example: 'Я собира́ю зи́мние ве́щи (I am packing winter things)',
+                        forms: 'Синоним: зи́мние ве́щи = зи́мняя оде́жда',
+                        phrases: ['зи́мние ве́щи', 'зи́мняя оде́жда', 'тёплые ве́щи']
+                    },
+                    'боти́нки': {
+                        definition: 'boots',
+                        example: 'Мне ну́жны боти́нки (I need boots)',
+                        forms: 'Множественное число (парные предметы)',
+                        phrases: ['зи́мние боти́нки', 'тёплые боти́нки', 'но́вые боти́нки']
+                    },
+                    'перча́тки': {
+                        definition: 'gloves',
+                        example: 'Я забы́л перча́тки (I forgot gloves)',
+                        forms: 'Множественное число (парные предметы)',
+                        phrases: ['тёплые перча́тки', 'зи́мние перча́тки', 'но́вые перча́тки']
+                    }
+                },
+                time: {
+                    'на сле́дующей неде́ле': {
+                        definition: 'next week',
+                        example: 'На сле́дующей неде́ле я е́ду в Му́рманск (Next week I am going to Murmansk)',
+                        forms: 'Предложный падеж: на неде́ле (on the week)',
+                        phrases: ['на сле́дующей неде́ле', 'на э́той неде́ле', 'на про́шлой неде́ле']
+                    },
+                    'че́рез неде́лю': {
+                        definition: 'in a week',
+                        example: 'Че́рез неде́лю я верну́сь (In a week I will return)',
+                        forms: 'че́рез + винительный падеж (accusative)',
+                        phrases: ['че́рез неде́лю', 'че́рез 5 дней', 'че́рез 2 дня']
+                    },
+                    'в сле́дующий четве́рг': {
+                        definition: 'next Thursday',
+                        example: 'В сле́дующий четве́рг у меня́ встре́ча (Next Thursday I have a meeting)',
+                        forms: 'в + винительный падеж (день недели)',
+                        phrases: ['в сле́дующий четве́рг', 'в э́тот четве́рг', 'в четве́рг']
+                    }
+                },
+                nature: {
+                    'се́верное сия́ние': {
+                        definition: 'northern lights, aurora borealis',
+                        example: 'Мы ви́дели се́верное сия́ние (We saw the northern lights)',
+                        forms: 'се́верный - прилагательное от се́вер',
+                        phrases: ['се́верное сия́ние', 'смотре́ть на се́верное сия́ние', 'краси́вое сия́ние']
+                    },
+                    'со́лнечный': {
+                        definition: 'sunny',
+                        example: 'Сего́дня со́лнечный день (Today is a sunny day)',
+                        forms: 'со́лнечный, со́лнечная, со́лнечное, со́лнечные',
+                        phrases: ['со́лнечный день', 'со́лнечная пого́да', 'со́лнечное у́тро']
+                    }
+                },
+                actions: {
+                    'я прие́хал': {
+                        definition: 'I arrived (by vehicle)',
+                        example: 'Я прие́хал в Москву́ (I arrived in Moscow)',
+                        forms: 'Глагол движения: прие́хать (past: прие́хал, прие́хала)',
+                        phrases: ['Я прие́хал', 'Я прие́хала', 'Мы прие́хали']
+                    },
+                    'стро́ить': {
+                        definition: 'to build',
+                        example: 'Дом ещё стро́ят? (Are they still building the house?)',
+                        forms: 'Глагол: стро́ить (impf.) - постро́ить (pf.)',
+                        phrases: ['стро́ить дом', 'Дом ещё стро́ят?', 'Мы стро́им']
+                    },
+                    'встреча́ться': {
+                        definition: 'to meet (with someone)',
+                        example: 'Я встреча́лся с друзья́ми (I met with friends)',
+                        forms: 'встреча́ться с + творительный падеж',
+                        phrases: ['встреча́ться с друго́м', 'встреча́ться с друзья́ми', 'Я встреча́лся']
+                    }
+                },
+                food: {
+                    'ми́дии': {
+                        definition: 'mussels',
+                        example: 'Я люблю́ ми́дии (I love mussels)',
+                        forms: 'Множественное число',
+                        phrases: ['ми́дии', 'есть ми́дии', 'зака́зывать ми́дии']
+                    },
+                    'блю́до': {
+                        definition: 'dish (food)',
+                        example: 'Вы зна́ете э́то блю́до? (Do you know this dish?)',
+                        forms: 'Множественное число: блю́да',
+                        phrases: ['блю́до', 'блю́да', 'traditsiónnoye blyúdo (традицио́нное блю́до)']
+                    },
+                    'традицио́нное бельги́йское блю́до': {
+                        definition: 'traditional Belgian dish',
+                        example: 'Э́то традицио́нное бельги́йское блю́до (This is a traditional Belgian dish)',
+                        forms: 'прилагательное + прилагательное + существительное',
+                        phrases: ['традицио́нное блю́до', 'бельги́йское блю́до', 'ру́сское блю́до']
+                    },
+                    'вку́сная еда́': {
+                        definition: 'delicious food',
+                        example: 'Здесь о́чень вку́сная еда́ (The food here is very delicious)',
+                        forms: 'вку́сный, вку́сная, вку́сное, вку́сные',
+                        phrases: ['вку́сная еда́', 'вку́сное блю́до', 'о́чень вку́сно']
+                    },
+                    'еда́': {
+                        definition: 'food',
+                        example: 'Еда́ в рестора́не хоро́шая (The food in the restaurant is good)',
+                        forms: 'Существительное женского рода',
+                        phrases: ['вку́сная еда́', 'хоро́шая еда́', 'дома́шняя еда́']
+                    }
+                },
+                grammar: {
+                    'здесь/тут': {
+                        definition: 'here',
+                        example: 'Здесь о́чень краси́во (It is very beautiful here)',
+                        forms: 'Синонимы: здесь = тут',
+                        phrases: ['здесь', 'тут', 'Я здесь', 'Э́то тут']
+                    },
+                    'друго́й': {
+                        definition: 'another, different',
+                        example: 'Покажи́те мне друго́й (Show me another one)',
+                        forms: 'друго́й, друга́я, друго́е, други́е',
+                        phrases: ['друго́й день', 'друга́я гости́ница', 'други́е лю́ди']
+                    },
+                    'ме́сто': {
+                        definition: 'place',
+                        example: 'Э́то краси́вое ме́сто (This is a beautiful place)',
+                        forms: 'Множественное число: места́',
+                        phrases: ['ме́сто', 'места́', 'в э́том ме́сте']
+                    },
+                    'у меня́ не́ было/нет/не бу́дет вре́мени': {
+                        definition: 'I didn\'t have/don\'t have/won\'t have time',
+                        example: 'У меня́ нет вре́мени (I don\'t have time)',
+                        forms: 'у + родительный падеж + не́ было/нет/не бу́дет + родительный падеж',
+                        phrases: ['У меня́ не́ было вре́мени', 'У меня́ нет вре́мени', 'У меня́ не бу́дет вре́мени']
+                    },
+                    'у меня́ бы́ло/есть/бу́дет вре́мя': {
+                        definition: 'I had/have/will have time',
+                        example: 'Я наде́юсь, у меня́ бу́дет вре́мя (I hope I will have time)',
+                        forms: 'у + родительный падеж + бы́ло/есть/бу́дет + именительный падеж',
+                        phrases: ['У меня́ бы́ло вре́мя', 'У меня́ есть вре́мя', 'У меня́ бу́дет вре́мя']
+                    }
+                },
+                questions: {
+                    'Ско́лько лет вы его́ зна́ете?': {
+                        definition: 'How many years have you known him?',
+                        example: 'Ско́лько лет вы его́ зна́ете? - 5 лет (How long have you known him? - 5 years)',
+                        forms: 'Ско́лько + родительный падеж (how much/many)',
+                        phrases: ['Ско́лько лет?', 'Ско́лько вре́мени?', 'Ско́лько дней?']
+                    },
+                    'Вы не устаёте е́здить так ча́сто?': {
+                        definition: 'Don\'t you get tired traveling so often?',
+                        example: 'Вы не устаёте е́здить так ча́сто? (Don\'t you get tired traveling so often?)',
+                        forms: 'устава́ть (impf.) - уста́ть (pf.) от чего?',
+                        phrases: ['Вы не устаёте?', 'Я устаю́', 'е́здить ча́сто']
+                    },
+                    'Вы зна́ете э́то блю́до?': {
+                        definition: 'Do you know this dish?',
+                        example: 'Вы зна́ете э́то блю́до? - Да, зна́ю (Do you know this dish? - Yes, I do)',
+                        forms: 'знать + винительный падеж (accusative)',
+                        phrases: ['Вы зна́ете?', 'Я зна́ю', 'Он не зна́ет']
+                    }
+                },
+                other: {
+                    'ко́шка бои́тся соба́ку': {
+                        definition: 'the cat is afraid of the dog',
+                        example: 'Мо́я ко́шка бои́тся соба́к (My cat is afraid of dogs)',
+                        forms: 'боя́ться + родительный падеж (genitive)',
+                        phrases: ['бои́тся соба́ки', 'боя́ться темноты́', 'Я бою́сь']
+                    },
+                    'полити́ческий': {
+                        definition: 'political',
+                        example: 'Э́то полити́ческий вопро́с (This is a political question)',
+                        forms: 'полити́ческий, полити́ческая, полити́ческое, полити́ческие',
+                        phrases: ['полити́ческая пробле́ма', 'полити́ческий ли́дер', 'полити́ческие но́вости']
+                    },
+                    'ана́лиз кро́ви был не о́чень хоро́ший': {
+                        definition: 'blood test was not very good',
+                        example: 'Ана́лиз кро́ви был не о́чень хоро́ший (The blood test was not very good)',
+                        forms: 'ана́лиз (singular) - ана́лизы (plural)',
+                        phrases: ['ана́лиз кро́ви', 'сдава́ть ана́лиз', 'результа́ты ана́лиза']
+                    },
+                    'я ду́маю в четве́рг и́ли в пя́тницу она́ пое́дет домо́й': {
+                        definition: 'I think on Thursday or Friday she will go home',
+                        example: 'Я ду́маю (ско́ро) она́ пое́дет домо́й (I think (soon) she will go home)',
+                        forms: 'я ду́маю (что)... - I think (that)...',
+                        phrases: ['Я ду́маю', 'Я ду́маю, что...', 'по-мо́ему']
+                    }
+                }
+            };
+
+            const sampleTasks = [
+                // Travel
+                {type:'translation_ru_en',category:'travel',question:'Переведите: "собирать чемодан"',answer:'to pack a suitcase',alternatives:['to pack a suitcase','pack a suitcase','packing a suitcase'],word:'собира́ть чемода́н'},
+                {type:'translation_en_ru',category:'travel',question:'Translate: "Where is the hotel?"',answer:'где находится гостиница',alternatives:['где находится гостиница','где гостиница','где находится отель'],word:'Где нахо́дится...?'},
+                {type:'multiple_choice',category:'travel',question:'Это ___',options:['близко','близкий','близкая','близкие'],correct:0,word:'Э́то бли́зко'},
+                {type:'fill_blanks',category:'travel',question:'Заполните: "Если мы поедем на ___"',answer:'север',hint:'(direction: north)',word:'е́сли мы пое́дем на се́вер'},
+                {type:'listening',category:'travel',question:'Прослушайте и повторите: "Я собираю чемодан"',audio:'Я собираю чемодан',word:'собира́ть чемода́н'},
+                
+                // Places
+                {type:'translation_ru_en',category:'places',question:'Переведите: "рынок"',answer:'market',alternatives:['market','marketplace'],word:'ры́нок'},
+                {type:'multiple_choice',category:'places',question:'Я ___ рынке',options:['на','в','у','к'],correct:0,word:'ры́нок'},
+                {type:'translation_en_ru',category:'places',question:'Translate: "building"',answer:'здание',alternatives:['здание'],word:'зда́ние'},
+                {type:'fill_blanks',category:'places',question:'Заполните: "недалеко от ___"',answer:'люксембурга',hint:'(country name in genitive)',word:'недалеко́ от Люксембу́рга'},
+                {type:'situational',category:'places',question:'Ситуация: Спросите где находится стадион',context:'Используйте вопрос "Где находится...?"',expectedElements:['где','находится','стадион'],word:'Где нахо́дится...?'},
+                
+                // Shopping
+                {type:'translation_ru_en',category:'shopping',question:'Переведите: "овощи"',answer:'vegetables',alternatives:['vegetables'],word:'о́вощи'},
+                {type:'translation_en_ru',category:'shopping',question:'Translate: "I am trying"',answer:'я пробую',alternatives:['я пробую'],word:'я про́бую'},
+                {type:'multiple_choice',category:'shopping',question:'Я ___ овощи (past tense)',options:['купил','покупаю','куплю','покупать'],correct:0,word:'покупа́ть-купи́ть'},
+                {type:'fill_blanks',category:'shopping',question:'Заполните: "Я ___ фотографии" (showing)',answer:'показываю',hint:'(present tense)',word:'показы́вать'},
+                {type:'listening',category:'shopping',question:'Прослушайте и повторите: "Я покупаю овощи на рынке"',audio:'Я покупаю овощи на рынке',word:'о́вощи'},
+                
+                // Clothing
+                {type:'translation_en_ru',category:'clothing',question:'Translate: "warm clothes are needed"',answer:'нужна теплая одежда',alternatives:['нужна теплая одежда','нужна тёплая одежда'],word:'ну́жна тёплая оде́жда'},
+                {type:'multiple_choice',category:'clothing',question:'Мне нужна зимняя ___',options:['куртка','курткой','куртки','куртку'],correct:0,word:'зи́мняя ку́ртка'},
+                {type:'translation_ru_en',category:'clothing',question:'Переведите: "ботинки"',answer:'boots',alternatives:['boots'],word:'боти́нки'},
+                {type:'fill_blanks',category:'clothing',question:'Заполните: "тёплые ___"',answer:'перчатки',hint:'(gloves)',word:'перча́тки'},
+                {type:'situational',category:'clothing',question:'Ситуация: Скажите что вам нужны зимние вещи',context:'Используйте слово "нужны"',expectedElements:['нужны','зимние','вещи'],word:'зи́мние ве́щи'},
+                
+                // Time
+                {type:'translation_ru_en',category:'time',question:'Переведите: "на следующей неделе"',answer:'next week',alternatives:['next week'],word:'на сле́дующей неде́ле'},
+                {type:'multiple_choice',category:'time',question:'___ неделю я вернусь',options:['Через','На','В','За'],correct:0,word:'че́рез неде́лю'},
+                {type:'translation_en_ru',category:'time',question:'Translate: "next Thursday"',answer:'в следующий четверг',alternatives:['в следующий четверг'],word:'в сле́дующий четве́рг'},
+                {type:'fill_blanks',category:'time',question:'Заполните: "через 5 ___"',answer:'дней',hint:'(days in genitive plural)',word:'че́рез неде́лю'},
+                {type:'listening',category:'time',question:'Прослушайте и повторите: "На следующей неделе"',audio:'На следующей неделе',word:'на сле́дующей неде́ле'},
+                
+                // Nature
+                {type:'translation_ru_en',category:'nature',question:'Переведите: "северное сияние"',answer:'northern lights',alternatives:['northern lights','aurora borealis','aurora'],word:'се́верное сия́ние'},
+                {type:'translation_en_ru',category:'nature',question:'Translate: "sunny"',answer:'солнечный',alternatives:['солнечный','солнечная'],word:'со́лнечный'},
+                {type:'situational',category:'nature',question:'Ситуация: Опишите сегодняшний день как солнечный',context:'Используйте прилагательное "солнечный"',expectedElements:['солнечный','день'],word:'со́лнечный'},
+                
+                // Actions
+                {type:'translation_ru_en',category:'actions',question:'Переведите: "я приехал"',answer:'i arrived',alternatives:['i arrived','i came'],word:'я прие́хал'},
+                {type:'multiple_choice',category:'actions',question:'Дом ещё ___?',options:['строят','строить','строил','строю'],correct:0,word:'стро́ить'},
+                {type:'translation_en_ru',category:'actions',question:'Translate: "I met with friends"',answer:'я встречался с друзьями',alternatives:['я встречался с друзьями','я встретился с друзьями'],word:'встреча́ться'},
+                {type:'fill_blanks',category:'actions',question:'Заполните: "Я встречался с ___"',answer:'другом',hint:'(with a friend - instrumental case)',word:'встреча́ться'},
+                {type:'listening',category:'actions',question:'Прослушайте и повторите: "Я приехал в Москву"',audio:'Я приехал в Москву',word:'я прие́хал'},
+                
+                // Food
+                {type:'translation_ru_en',category:'food',question:'Переведите: "мидии"',answer:'mussels',alternatives:['mussels'],word:'ми́дии'},
+                {type:'translation_en_ru',category:'food',question:'Translate: "dish" (food)',answer:'блюдо',alternatives:['блюдо'],word:'блю́до'},
+                {type:'multiple_choice',category:'food',question:'традиционное ___ блюдо',options:['бельгийское','бельгийский','бельгийская','бельгийские'],correct:0,word:'традицио́нное бельги́йское блю́до'},
+                {type:'fill_blanks',category:'food',question:'Заполните: "___ еда"',answer:'вкусная',hint:'(delicious)',word:'вку́сная еда́'},
+                {type:'situational',category:'food',question:'Ситуация: Спросите знает ли человек это блюдо',context:'Используйте глагол "знать"',expectedElements:['знаете','блюдо'],word:'Вы зна́ете э́то блю́до?'},
+                
+                // Grammar
+                {type:'translation_ru_en',category:'grammar',question:'Переведите: "здесь"',answer:'here',alternatives:['here'],word:'здесь/тут'},
+                {type:'multiple_choice',category:'grammar',question:'Покажите мне ___',options:['другой','другая','другое','другие'],correct:0,word:'друго́й'},
+                {type:'translation_en_ru',category:'grammar',question:'Translate: "I don\'t have time"',answer:'у меня нет времени',alternatives:['у меня нет времени'],word:'у меня́ не́ было/нет/не бу́дет вре́мени'},
+                {type:'fill_blanks',category:'grammar',question:'Заполните: "У меня ___ время" (I have)',answer:'есть',hint:'(present tense)',word:'у меня́ бы́ло/есть/бу́дет вре́мя'},
+                {type:'situational',category:'grammar',question:'Ситуация: Скажите что у вас не было времени вчера',context:'Используйте конструкцию "у меня не было"',expectedElements:['у меня','не было','времени'],word:'у меня́ не́ было/нет/не бу́дет вре́мени'},
+                
+                // Questions
+                {type:'translation_en_ru',category:'questions',question:'Translate: "How many years have you known him?"',answer:'сколько лет вы его знаете',alternatives:['сколько лет вы его знаете'],word:'Ско́лько лет вы его́ зна́ете?'},
+                {type:'situational',category:'questions',question:'Ситуация: Спросите не устает ли человек ездить так часто',context:'Используйте глагол "уставать" и наречие "часто"',expectedElements:['устаёте','ездить','часто'],word:'Вы не устаёте е́здить так ча́сто?'},
+                
+                // Other
+                {type:'translation_ru_en',category:'other',question:'Переведите: "кошка боится собаку"',answer:'the cat is afraid of the dog',alternatives:['the cat is afraid of the dog','cat is afraid of dog'],word:'ко́шка бои́тся соба́ку'},
+                {type:'multiple_choice',category:'other',question:'Это ___ вопрос',options:['политический','политическая','политическое','политические'],correct:0,word:'полити́ческий'},
+                {type:'translation_en_ru',category:'other',question:'Translate: "blood test"',answer:'анализ крови',alternatives:['анализ крови'],word:'ана́лиз кро́ви был не о́чень хоро́ший'}
+            ];
+
+            const generateRandomTask = () => {
+                const filteredTasks = selectedCategory === 'all' 
+                    ? sampleTasks 
+                    : sampleTasks.filter(task => task.category === selectedCategory);
+                
+                const randomTask = filteredTasks[Math.floor(Math.random() * filteredTasks.length)];
+                setCurrentTask({...randomTask, id: Date.now()});
+                setUserAnswer('');
+                setShowResult(null);
+            };
+
+            const checkAnswer = () => {
+                if (!currentTask) return;
+                
+                let isCorrect = false;
+                
+                switch(currentTask.type) {
+                    case 'multiple_choice':
+                        isCorrect = parseInt(userAnswer) === currentTask.correct;
+                        break;
+                    case 'translation_ru_en':
+                    case 'translation_en_ru':
+                    case 'fill_blanks':
+                        const normalizedAnswer = userAnswer.toLowerCase().trim();
+                        if (currentTask.alternatives) {
+                            isCorrect = currentTask.alternatives.some(alt => 
+                                alt.toLowerCase() === normalizedAnswer
+                            );
+                        } else {
+                            isCorrect = normalizedAnswer === currentTask.answer.toLowerCase();
+                        }
+                        break;
+                    case 'situational':
+                        isCorrect = currentTask.expectedElements.some(element =>
+                            userAnswer.toLowerCase().includes(element.toLowerCase())
+                        );
+                        break;
+                    default:
+                        isCorrect = true;
+                }
+                
+                setScore(prev => ({
+                    correct: prev.correct + (isCorrect ? 1 : 0),
+                    total: prev.total + 1
+                }));
+                
+                setShowResult(isCorrect);
+            };
+
+            const speakText = (text) => {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'ru-RU';
+                    utterance.rate = 0.7;
+                    utterance.pitch = 1.0;
+                    utterance.volume = 1.0;
+                    
+                    const setVoice = () => {
+                        const voices = window.speechSynthesis.getVoices();
+                        const preferredVoices = [
+                            voices.find(voice => voice.name.toLowerCase().includes('google') && voice.lang.startsWith('ru')),
+                            voices.find(voice => voice.name.toLowerCase().includes('microsoft') && voice.lang.startsWith('ru')),
+                            voices.find(voice => voice.lang === 'ru-RU'),
+                            voices.find(voice => voice.lang.startsWith('ru'))
+                        ];
+                        
+                        const selectedVoice = preferredVoices.find(voice => voice !== undefined);
+                        if (selectedVoice) utterance.voice = selectedVoice;
+                        
+                        try {
+                            window.speechSynthesis.speak(utterance);
+                        } catch (error) {
+                            console.error('Speech error:', error);
+                        }
+                    };
+                    
+                    if (window.speechSynthesis.getVoices().length > 0) {
+                        setVoice();
+                    } else {
+                        window.speechSynthesis.onvoiceschanged = () => {
+                            setVoice();
+                            window.speechSynthesis.onvoiceschanged = null;
+                        };
+                        setTimeout(() => {
+                            if (window.speechSynthesis.getVoices().length === 0) {
+                                window.speechSynthesis.speak(utterance);
+                            }
+                        }, 1000);
+                    }
+                }
+            };
+
+            const startRecording = async () => {
+                if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                    alert('Ваш браузер не поддерживает распознавание речи. Попробуйте Chrome или Edge.');
+                    return;
+                }
+
+                try {
+                    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    const recognition = new SpeechRecognition();
+                    
+                    recognition.lang = 'ru-RU';
+                    recognition.continuous = false;
+                    recognition.interimResults = false;
+                    
+                    recognition.onstart = () => {
+                        setIsRecording(true);
+                        setUserAnswer('Говорите...');
+                    };
+                    
+                    recognition.onresult = (event) => {
+                        const transcript = event.results[0][0].transcript.trim();
+                        setUserAnswer(transcript);
+                        setIsRecording(false);
+                        
+                        if (currentTask && currentTask.type === 'listening') {
+                            setTimeout(() => {
+                                checkAnswer();
+                            }, 1000);
+                        }
+                    };
+                    
+                    recognition.onerror = (event) => {
+                        setIsRecording(false);
+                        setUserAnswer('Ошибка: ' + event.error);
+                    };
+                    
+                    recognition.onend = () => {
+                        setIsRecording(false);
+                    };
+                    
+                    recognition.start();
+                    
+                } catch (error) {
+                    setIsRecording(false);
+                    setUserAnswer('Не удалось запустить распознавание речи');
+                }
+            };
+
+            const stopRecording = () => {
+                setIsRecording(false);
+            };
+
+            useEffect(() => {
+                generateRandomTask();
+            }, [selectedCategory]);
+
+            const renderTask = () => {
+                if (!currentTask) return null;
+
+                switch(currentTask.type) {
+                    case 'multiple_choice':
+                        return (
+                            <div className="space-y-4">
+                                <p className="text-lg font-medium">{currentTask.question}</p>
+                                <div className="grid grid-cols-2 gap-2">
+                                    {currentTask.options.map((option, index) => (
+                                        <button
+                                            key={index}
+                                            onClick={() => setUserAnswer(index.toString())}
+                                            className={`p-3 border rounded-lg transition-colors ${
+                                                userAnswer === index.toString()
+                                                    ? 'bg-blue-500 text-white'
+                                                    : 'bg-white hover:bg-blue-50'
+                                            }`}
+                                        >
+                                            {option}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        );
+                    
+                    case 'listening':
+                        return (
+                            <div className="space-y-4">
+                                <p className="text-lg font-medium">{currentTask.question}</p>
+                                <button
+                                    onClick={() => speakText(currentTask.audio)}
+                                    className="flex items-center gap-2 bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600"
+                                >
+                                    <Volume2 size={20} />
+                                    Прослушать
+                                </button>
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        onClick={isRecording ? stopRecording : startRecording}
+                                        className={`flex items-center gap-2 px-4 py-2 rounded-lg ${
+                                            isRecording 
+                                                ? 'bg-red-500 hover:bg-red-600' 
+                                                : 'bg-blue-500 hover:bg-blue-600'
+                                        } text-white`}
+                                    >
+                                        {isRecording ? <MicOff size={20} /> : <Mic size={20} />}
+                                        {isRecording ? 'Остановить' : 'Записать'}
+                                    </button>
+                                </div>
+                            </div>
+                        );
+                    
+                    case 'situational':
+                        return (
+                            <div className="space-y-4">
+                                <div className="bg-yellow-50 p-4 rounded-lg">
+                                    <h3 className="font-semibold text-yellow-800">Ситуация:</h3>
+                                    <p className="text-yellow-700">{currentTask.question}</p>
+                                    {currentTask.context && (
+                                        <p className="text-sm text-yellow-600 mt-2">
+                                            {currentTask.context}
+                                        </p>
+                                    )}
+                                </div>
+                                <textarea
+                                    value={userAnswer}
+                                    onChange={(e) => setUserAnswer(e.target.value)}
+                                    placeholder="Введите ваш ответ..."
+                                    className="w-full p-3 border border-gray-300 rounded-lg"
+                                    rows="3"
+                                />
+                            </div>
+                        );
+                    
+                    default:
+                        return (
+                            <div className="space-y-4">
+                                <p className="text-lg font-medium">{currentTask.question}</p>
+                                {currentTask.hint && (
+                                    <p className="text-sm text-gray-600">{currentTask.hint}</p>
+                                )}
+                                <input
+                                    type="text"
+                                    value={userAnswer}
+                                    onChange={(e) => setUserAnswer(e.target.value)}
+                                    placeholder="Введите ваш ответ..."
+                                    className="w-full p-3 border border-gray-300 rounded-lg"
+                                    onKeyPress={(e) => e.key === 'Enter' && checkAnswer()}
+                                />
+                                <div className="flex gap-2">
+                                    <button
+                                        onClick={isRecording ? stopRecording : startRecording}
+                                        className={`flex items-center gap-2 px-4 py-2 rounded-lg ${
+                                            isRecording 
+                                                ? 'bg-red-500 hover:bg-red-600' 
+                                                : 'bg-blue-500 hover:bg-blue-600'
+                                        } text-white`}
+                                    >
+                                        {isRecording ? <MicOff size={20} /> : <Mic size={20} />}
+                                        Голосовой ответ
+                                    </button>
+                                </div>
+                            </div>
+                        );
+                }
+            };
+
+            const renderVocabulary = () => (
+                <div className="space-y-6">
+                    {Object.entries(vocabulary).map(([category, words]) => (
+                        <div key={category} className="bg-white rounded-lg p-6 shadow-sm border">
+                            <h3 className="text-xl font-semibold mb-4 text-blue-600">
+                                {category === 'travel' ? '✈️ Путешествия' :
+                                 category === 'places' ? '🏛️ Места' : 
+                                 category === 'shopping' ? '🛒 Покупки' :
+                                 category === 'clothing' ? '👔 Одежда' :
+                                 category === 'time' ? '⏰ Время' :
+                                 category === 'nature' ? '🌲 Природа' :
+                                 category === 'actions' ? '🏃 Действия' :
+                                 category === 'food' ? '🍽️ Еда' :
+                                 category === 'grammar' ? '📚 Грамматика' :
+                                 category === 'questions' ? '❓ Вопросы' : '📝 Другое'}
+                            </h3>
+                            <div className="grid gap-4">
+                                {Object.entries(words).map(([word, info]) => (
+                                    <div key={word} className="border-l-4 border-blue-200 pl-4">
+                                        <div className="flex items-center justify-between">
+                                            <h4 className="font-semibold text-lg">{word}</h4>
+                                            <button
+                                                onClick={() => speakText(word)}
+                                                className="text-blue-500 hover:text-blue-700"
+                                            >
+                                                <Volume2 size={20} />
+                                            </button>
+                                        </div>
+                                        <p className="text-gray-600">{info.definition}</p>
+                                        <div className="flex items-center gap-2 mt-2">
+                                            <p className="text-green-700 flex-1">{info.example}</p>
+                                            <button
+                                                onClick={() => speakText(info.example.split(' (')[0])}
+                                                className="text-green-600 hover:text-green-800"
+                                            >
+                                                <Volume2 size={16} />
+                                            </button>
+                                        </div>
+                                        <div className="mt-2">
+                                            <p className="text-sm text-gray-500 mb-2">{info.forms}</p>
+                                            {info.phrases && (
+                                                <div className="space-y-1">
+                                                    {info.phrases.map((phrase, index) => (
+                                                        <div key={index} className="flex items-center gap-2">
+                                                            <span className="text-sm text-blue-600">• {phrase}</span>
+                                                            <button
+                                                                onClick={() => speakText(phrase)}
+                                                                className="text-blue-500 hover:text-blue-700"
+                                                            >
+                                                                <Volume2 size={14} />
+                                                            </button>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            );
+
+            return (
+                <div className="max-w-4xl mx-auto bg-gray-50 min-h-screen">
+                    <div className="bg-blue-600 text-white p-6">
+                        <h1 className="text-2xl font-bold flex items-center gap-2">
+                            <Backpack size={28} />
+                            Базовая лексика русского языка
+                        </h1>
+                        <p className="mt-2 opacity-90">
+                            Практика для начинающих студентов
+                        </p>
+                        <div className="mt-4 flex gap-4 text-sm">
+                            <span>Правильно: {score.correct}</span>
+                            <span>Всего: {score.total}</span>
+                            <span>Точность: {score.total > 0 ? Math.round((score.correct / score.total) * 100) : 0}%</span>
+                        </div>
+                    </div>
+
+                    <div className="flex border-b bg-white">
+                        <button
+                            onClick={() => setActiveTab('tasks')}
+                            className={`flex-1 p-4 text-center font-medium ${
+                                activeTab === 'tasks' 
+                                    ? 'border-b-2 border-blue-500 text-blue-600' 
+                                    : 'text-gray-600 hover:text-gray-800'
+                            }`}
+                        >
+                            <MessageCircle className="mx-auto mb-1" size={20} />
+                            Задания
+                        </button>
+                        <button
+                            onClick={() => setActiveTab('vocabulary')}
+                            className={`flex-1 p-4 text-center font-medium ${
+                                activeTab === 'vocabulary' 
+                                    ? 'border-b-2 border-blue-500 text-blue-600' 
+                                    : 'text-gray-600 hover:text-gray-800'
+                            }`}
+                        >
+                            <Users className="mx-auto mb-1" size={20} />
+                            Словарь
+                        </button>
+                    </div>
+
+                    <div className="p-6">
+                        {activeTab === 'tasks' && (
+                            <div className="space-y-6">
+                                <div className="flex gap-2 flex-wrap">
+                                    <button onClick={() => setSelectedCategory('all')} className={`px-4 py-2 rounded-lg ${selectedCategory === 'all' ? 'bg-blue-500 text-white' : 'bg-white border hover:bg-blue-50'}`}>Все</button>
+                                    <button onClick={() => setSelectedCategory('travel')} className={`px-4 py-2 rounded-lg ${selectedCategory === 'travel' ? 'bg-blue-500 text-white' : 'bg-white border hover:bg-blue-50'}`}>✈️ Путешествия</button>
+                                    <button onClick={() => setSelectedCategory('places')} className={`px-4 py-2 rounded-lg ${selectedCategory === 'places' ? 'bg-blue-500 text-white' : 'bg-white border hover:bg-blue-50'}`}>🏛️ Места</button>
+                                    <button onClick={() => setSelectedCategory('shopping')} className={`px-4 py-2 rounded-lg ${selectedCategory === 'shopping' ? 'bg-blue-500 text-white' : 'bg-white border hover:bg-blue-50'}`}>🛒 Покупки</button>
+                                    <button onClick={() => setSelectedCategory('clothing')} className={`px-4 py-2 rounded-lg ${selectedCategory === 'clothing' ? 'bg-blue-500 text-white' : 'bg-white border hover:bg-blue-50'}`}>👔 Одежда</button>
+                                    <button onClick={() => setSelectedCategory('time')} className={`px-4 py-2 rounded-lg ${selectedCategory === 'time' ? 'bg-blue-500 text-white' : 'bg-white border hover:bg-blue-50'}`}>⏰ Время</button>
+                                    <button onClick={() => setSelectedCategory('nature')} className={`px-4 py-2 rounded-lg ${selectedCategory === 'nature' ? 'bg-blue-500 text-white' : 'bg-white border hover:bg-blue-50'}`}>🌲 Природа</button>
+                                    <button onClick={() => setSelectedCategory('actions')} className={`px-4 py-2 rounded-lg ${selectedCategory === 'actions' ? 'bg-blue-500 text-white' : 'bg-white border hover:bg-blue-50'}`}>🏃 Действия</button>
+                                    <button onClick={() => setSelectedCategory('food')} className={`px-4 py-2 rounded-lg ${selectedCategory === 'food' ? 'bg-blue-500 text-white' : 'bg-white border hover:bg-blue-50'}`}>🍽️ Еда</button>
+                                    <button onClick={() => setSelectedCategory('grammar')} className={`px-4 py-2 rounded-lg ${selectedCategory === 'grammar' ? 'bg-blue-500 text-white' : 'bg-white border hover:bg-blue-50'}`}>📚 Грамматика</button>
+                                </div>
+
+                                <div className="bg-white rounded-lg p-6 shadow-sm border">
+                                    {showResult !== null && (
+                                        <div className={`mb-4 p-4 rounded-lg flex items-center gap-2 ${showResult ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+                                            {showResult ? <CheckCircle size={20} /> : <XCircle size={20} />}
+                                            {showResult ? 'Правильно! 🎉' : `Неправильно. Правильный ответ: ${currentTask?.answer || 'см. варианты выше'}`}
+                                        </div>
+                                    )}
+                                    
+                                    {renderTask()}
+                                    
+                                    {currentTask && (
+                                        <div className="mt-6 flex gap-3">
+                                            {showResult === null ? (
+                                                <button onClick={checkAnswer} disabled={!userAnswer.trim()} className="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 disabled:bg-gray-400 disabled:cursor-not-allowed">Проверить</button>
+                                            ) : (
+                                                <button onClick={generateRandomTask} className="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 flex items-center gap-2"><RotateCcw size={16} />Следующее</button>
+                                            )}
+                                            <button onClick={generateRandomTask} className="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 flex items-center gap-2"><RotateCcw size={16} />Новое</button>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {currentTask?.word && vocabulary[currentTask.category]?.[currentTask.word] && (
+                                    <div className="bg-blue-50 rounded-lg p-4">
+                                        <h3 className="font-semibold text-blue-800 mb-2">Изучаемое слово:</h3>
+                                        <div className="text-blue-700">
+                                            <p className="font-medium">{currentTask.word}</p>
+                                            <p className="text-sm">{vocabulary[currentTask.category][currentTask.word].forms}</p>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        {activeTab === 'vocabulary' && renderVocabulary()}
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.render(React.createElement(RussianBasicApp), document.getElementById('root'));
+    </script>
+</body>
+</html>
